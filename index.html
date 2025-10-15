@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz de Computação 💻</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Tela de carregamento -->
+  <div id="loading-screen">
+    <div class="loader"></div>
+    <p>Carregando Quiz...</p>
+  </div>
+
+  <div class="container hidden" id="main-container">
+    <h1>Quiz de Computação 💻</h1>
+
+    <div id="start-screen">
+      <input type="text" id="username" placeholder="Digite seu nome" />
+      <button id="start-btn">Começar</button>
+    </div>
+
+    <div id="quiz-screen" class="hidden fade-in">
+      <div id="question-container"></div>
+      <button id="next-btn" class="hidden">Próxima</button>
+    </div>
+
+    <div id="result-screen" class="hidden fade-in">
+      <h2>Resultado Final</h2>
+      <p id="user-result"></p>
+      <canvas id="resultChart" width="300" height="200"></canvas>
+      <button id="restart-btn">Refazer Quiz</button>
+    </div>
+  </div>
+
+  <script src="quiz.js"></script>
+  <script src="result.js"></script>
+  <script>
+    // Exibe o loading e depois o quiz
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("loading-screen").style.display = "none";
+        document.getElementById("main-container").classList.remove("hidden");
+      }, 1500); // tempo do loading
+    });
+  </script>
+</body>
+</html>
